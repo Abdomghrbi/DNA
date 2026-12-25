@@ -1,0 +1,382 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --ink: #202b38;
+  --muted: #8994a1;
+  --accent: #6a63d8;
+  --accent-dark: #554ec4;
+  --line: #e9edf1;
+  --surface: #ffffff;
+  --canvas: #f7f8fa;
+}
+
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.chat-shell {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f0efff;
+  font-size: 21px;
+}
+
+.brand-name {
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.online-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #788493;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #49b98a;
+  box-shadow: 0 0 0 3px #e8f7f0;
+}
+
+.conversation {
+  display: flex;
+  width: min(100%, 900px);
+  min-height: calc(100dvh - 72px);
+  flex: 1;
+  flex-direction: column;
+  align-self: center;
+  padding: 28px clamp(18px, 5vw, 54px) 18px;
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 22px;
+  padding: 12px 0 26px;
+}
+
+.welcome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 0 55px;
+  text-align: center;
+}
+
+.welcome-icon {
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  margin-bottom: 25px;
+  border: 1px solid #e7e5ff;
+  border-radius: 22px;
+  background: #f0efff;
+  box-shadow: 0 8px 26px #554ec40d;
+  font-size: 33px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.welcome-copy {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.message {
+  display: flex;
+  max-width: min(78%, 620px);
+  align-items: flex-start;
+  gap: 11px;
+  animation: arrive 220ms ease-out both;
+}
+
+.message p {
+  margin: 0;
+  border-radius: 18px;
+  padding: 13px 17px;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-user {
+  align-self: flex-start;
+}
+
+.message-user p {
+  border: 1px solid #e8e7fb;
+  border-top-right-radius: 5px;
+  background: #f0efff;
+  color: #35325d;
+}
+
+.message-assistant {
+  align-self: flex-end;
+}
+
+.message-assistant p {
+  border: 1px solid var(--line);
+  border-top-left-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.message-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid #e7e5ff;
+  border-radius: 11px;
+  background: #f0efff;
+  font-size: 18px;
+}
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  align-self: flex-end;
+  animation: arrive 220ms ease-out both;
+}
+
+.typing-wave {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.typing-wave i {
+  width: 4px;
+  height: 8px;
+  border-radius: 3px;
+  background: #8a83e7;
+  animation: wave 900ms ease-in-out infinite;
+}
+
+.typing-wave i:nth-child(2) {
+  animation-delay: 130ms;
+}
+
+.typing-wave i:nth-child(3) {
+  animation-delay: 260ms;
+}
+
+.composer-wrap {
+  padding-top: 12px;
+}
+
+.composer {
+  display: flex;
+  min-height: 64px;
+  align-items: flex-end;
+  gap: 12px;
+  border: 1px solid #e2e6eb;
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 10px 11px 10px 12px;
+  box-shadow: 0 8px 30px #2634490a;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.composer:focus-within {
+  border-color: #b6b1f1;
+  box-shadow: 0 0 0 3px #6a63d814;
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 40px;
+  max-height: 160px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 10px 7px 8px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.composer textarea::placeholder {
+  color: #a5aeb8;
+}
+
+.send-button {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.send-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--accent-dark);
+}
+
+.send-button:disabled {
+  background: #c9c7e9;
+  cursor: not-allowed;
+}
+
+.send-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.composer-hint {
+  margin: 9px 4px 0;
+  color: #a1aab4;
+  font-size: 11px;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1.7);
+    opacity: 1;
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(5px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    height: 62px;
+    padding-inline: 18px;
+  }
+
+  .conversation {
+    min-height: calc(100dvh - 62px);
+    padding: 18px 16px 14px;
+  }
+
+  .message {
+    max-width: 92%;
+  }
+
+  .composer {
+    border-radius: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
